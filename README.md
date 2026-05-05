@@ -1,73 +1,65 @@
-# React + TypeScript + Vite
+# TrackSense Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Marketing and support website for [TrackSense](https://tracksense.fm) — an iOS app that quantifies your Apple Music listening with play counts, top tracks, listening history, and milestones.
 
-Currently, two official plugins are available:
+**Live site:** https://tracksense.fm
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tech stack
 
-## React Compiler
+- **React 19** + **TypeScript**
+- **Vite** — dev server and bundler
+- **Tailwind CSS v4**
+- **React Router v7** — client-side routing
+- **Firebase Hosting** — deployment target
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Pages
 
-## Expanding the ESLint configuration
+| Route | Description |
+|---|---|
+| `/` | Landing page (hero, feature carousel, FAQ, CTA) |
+| `/privacy` | Privacy policy |
+| `/support` | Support contact page |
+| `/changelog` | App version history |
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Getting started
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+The dev server runs at `http://localhost:5173`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Scripts
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start local dev server with HMR |
+| `npm run build` | Type-check, bundle, and deploy to Firebase Hosting |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run ESLint |
+
+> **Note:** `npm run build` runs `firebase deploy` automatically. Make sure you're authenticated (`firebase login`) before building for production.
+
+## Project structure
+
+```
+src/
+  views/          # Page-level components (Home, Privacy, Support, Changelog)
+  components/
+    landing/      # Sections used on the home page (Hero, Carousel, Features, FAQ, CTA)
+    NavBar.tsx
+    Footer.tsx
+    SEO.tsx
+    ...
+  hooks/          # Custom React hooks
+public/           # Static assets (favicon, og-image, sitemap, robots.txt)
+```
+
+## Deployment
+
+The site is hosted on Firebase Hosting. Deployments happen automatically as part of `npm run build`. To deploy manually:
+
+```bash
+firebase deploy --only hosting
 ```

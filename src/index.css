@@ -24,7 +24,7 @@
 
   font: 18px/145% var(--sans);
   letter-spacing: 0.18px;
-  color-scheme: light dark;
+  color-scheme: dark;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -46,14 +46,16 @@
 
 body {
   margin: 0;
+  background-color: #151420;
+  color: white;
 }
 
 .ts-purple {
-  color: #31326F;
+  color: white;
 }
 
 .ts-bg-purple {
-  background-color: #31326F;
+  background-color: #151420;
 }
 
 .safe-area {

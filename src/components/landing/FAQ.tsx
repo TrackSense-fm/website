@@ -1,11 +1,10 @@
 import { useInView } from "../../hooks/useInView"
 import FAQItem from "../FAQItem"
-import SectionHeader from "./SectionHeader"
 
 const faqs = [
   {
     question: "Do I need an Apple Music subscription to use TrackSense?",
-    answer: "Unfortunately, yes. TrackSense works alongside Apple Music to show you your music insights. You will need an active Apple Music subscription to use TrackSense."
+    answer: "Not necessarily. You can access the app without an active Apple Music subscription. Although, you can only update stats and access playback features on devices with an active Apple Music subscription."
   },
   {
     question: "Is TrackSense free to use?",
@@ -25,20 +24,16 @@ function FAQ() {
   const { ref, inView } = useInView()
 
   return (
-    <div className="bg-gray-100 px-8 py-16 flex">
-      <div ref={ref} className="flex flex-col md:flex-row safe-area mx-auto gap-6 md:gap-12">
-        <div className={`flex flex-col gap-2 min-w-4xs max-w-4xs transition-all duration-700 ease-out ${
+    <div className="px-8 py-16">
+      <div ref={ref} className="max-w-[920px] mx-auto rounded-2xl border border-white/10 bg-white/[0.02] px-8 md:px-12 py-10 flex flex-col md:flex-row gap-12">
+        <div className={`flex flex-col gap-2 md:w-64 flex-shrink-0 transition-all duration-700 ease-out ${
           inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
         }`}>
-          <SectionHeader
-            subheading={undefined}
-            heading="Most common questions"
-            description={undefined}
-            className="md:text-left"
-          />
-          <p className="ts-purple md:text-left">Answered by me</p>
+          <p className="text-white/40 text-xs uppercase tracking-widest font-bold text-left">FAQ</p>
+          <h2 className="text-2xl font-bold text-white tracking-tight text-left">Common questions</h2>
+          <p className="text-white/40 text-sm leading-6 tracking-tight mt-1 text-left">Answered by me</p>
         </div>
-        <div className="space-y-4 w-full">
+        <div className="flex-1">
           {faqs.map((faq, i) => (
             <div
               key={i}

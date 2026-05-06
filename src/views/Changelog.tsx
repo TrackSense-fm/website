@@ -1,4 +1,3 @@
-import ArchDivider from '../components/ArchDivider'
 import SEO from '../components/SEO'
 
 type Change = { type: string; text: string }
@@ -117,9 +116,9 @@ const releases: Release[] = [
 ]
 
 const typeStyles: Record<string, string> = {
-  new:      "bg-[#31326F]/10 text-[#31326F]",
-  improved: "bg-amber-100 text-amber-700",
-  fixed:    "bg-green-100 text-green-700",
+  new:      "bg-violet-500/20 text-violet-300",
+  improved: "bg-amber-500/20 text-amber-300",
+  fixed:    "bg-green-500/20 text-green-300",
 }
 
 const typeLabel: Record<string, string> = {
@@ -147,73 +146,68 @@ function Changelog() {
         </div>
       </div>
 
-      {/* Arch transition */}
-      <div className="relative z-10 mt-[-60px]">
-        <ArchDivider />
+      {/* Content */}
+      <div className="bg-[#151420] px-8 pt-12 pb-20 text-left">
+        <div className="max-w-2xl mx-auto">
+          <div className="relative">
+            {/* Timeline line */}
+            <div className="absolute left-[13px] top-2 bottom-2 w-px bg-white/10" />
 
-        {/* Content */}
-        <div className="bg-white px-8 pt-12 pb-20 text-left">
-          <div className="max-w-2xl mx-auto">
-            <div className="relative">
-              {/* Timeline line */}
-              <div className="absolute left-[13px] top-2 bottom-2 w-px bg-[#31326F]/10" />
-
-              <div className="space-y-12">
-                {releases.map((release, i) => (
-                  <div key={i} className="flex gap-6">
-                    {/* Dot */}
-                    <div className="flex-shrink-0 w-7 flex flex-col items-center mt-[7px]">
-                      <div className={`w-3.5 h-3.5 rounded-full border-2 border-[#31326F] ${i === 0 ? 'bg-[#31326F]' : 'bg-white'}`} />
-                    </div>
-
-                    {/* Entry */}
-                    <div className="flex-1 pb-2">
-                      <div className="flex flex-wrap items-center gap-3 mb-4">
-                        <span className="text-xl font-bold ts-purple tracking-tight">v{release.version}</span>
-                        {release.beta && (
-                          <span className="text-xs tracking-tight font-bold px-2.5 py-1 rounded-full bg-purple-100 text-purple-600">Beta</span>
-                        )}
-                        {release.latest && (
-                          <span className="text-xs tracking-tight font-bold px-2.5 py-1 rounded-full bg-green-100 text-green-700">Latest</span>
-                        )}
-                        {release.soon && (
-                          <span className="text-xs tracking-tight font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-700">Coming Soon</span>
-                        )}
-                        <span className="text-sm tracking-tight text-[#31326F]/40 tracking-tight">{release.date}</span>
-                      </div>
-                      {release.intro && (
-                        <p className="text-gray-600 text-sm/6 tracking-tight mb-4">{release.intro}</p>
-                      )}
-                      <ul className="space-y-3">
-                        {release.changes.map((change, j) => (
-                          <li key={j} className="flex items-start gap-3">
-                            <span className={`text-xs tracking-tight font-bold px-2.5 py-1 rounded-full mt-0.5 flex-shrink-0 ${typeStyles[change.type]}`}>
-                              {typeLabel[change.type]}
-                            </span>
-                            <p className="text-gray-600 text-sm/7 tracking-tight">{change.text}</p>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+            <div className="space-y-12">
+              {releases.map((release, i) => (
+                <div key={i} className="flex gap-6">
+                  {/* Dot */}
+                  <div className="flex-shrink-0 w-7 flex flex-col items-center mt-[7px]">
+                    <div className={`w-3.5 h-3.5 rounded-full border-2 border-white/50 ${i === 0 ? 'bg-white' : 'bg-[#151420]'}`} />
                   </div>
-                ))}
-              </div>
+
+                  {/* Entry */}
+                  <div className="flex-1 pb-2">
+                    <div className="flex flex-wrap items-center gap-3 mb-4">
+                      <span className="text-xl font-bold text-white tracking-tight">v{release.version}</span>
+                      {release.beta && (
+                        <span className="text-xs tracking-tight font-bold px-2.5 py-1 rounded-full bg-violet-500/20 text-violet-300">Beta</span>
+                      )}
+                      {release.latest && (
+                        <span className="text-xs tracking-tight font-bold px-2.5 py-1 rounded-full bg-green-500/20 text-green-300">Latest</span>
+                      )}
+                      {release.soon && (
+                        <span className="text-xs tracking-tight font-bold px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300">Coming Soon</span>
+                      )}
+                      <span className="text-sm tracking-tight text-white/40">{release.date}</span>
+                    </div>
+                    {release.intro && (
+                      <p className="text-white/60 text-sm/6 tracking-tight mb-4">{release.intro}</p>
+                    )}
+                    <ul className="space-y-3">
+                      {release.changes.map((change, j) => (
+                        <li key={j} className="flex items-start gap-3">
+                          <span className={`text-xs tracking-tight font-bold px-2.5 py-1 rounded-full mt-0.5 flex-shrink-0 ${typeStyles[change.type]}`}>
+                            {typeLabel[change.type]}
+                          </span>
+                          <p className="text-white/60 text-sm/7 tracking-tight">{change.text}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </div>
 
       {/* Bottom */}
-      <div className="ts-bg-purple px-8 pt-16 pb-24 text-left">
+      <div className="bg-[#151420] px-8 pt-16 pb-24 text-left border-t border-white/10">
         <div className="max-w-2xl mx-auto space-y-3">
           <p className="text-white/50 text-xs tracking-tight uppercase tracking-widest font-bold">Stay in the loop</p>
           <h2 className="text-2xl font-bold text-white tracking-tight">Follow along</h2>
-          <p className="text-white/80 text-sm/7">Updates are posted on Instagram as they ship.</p>
+          <p className="text-white/70 text-sm/7">Updates are posted on Instagram as they ship.</p>
           <a
             href="https://instagram.com/tracksense.fm"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block mt-2 bg-white text-[#31326F] px-6 py-2.5 rounded-lg font-semibold text-sm hover:bg-white/90 transition-colors"
+            className="inline-block mt-2 bg-white text-[#151420] px-6 py-2.5 rounded-lg font-semibold text-sm hover:bg-white/90 transition-colors"
           >
             @tracksense.fm
           </a>

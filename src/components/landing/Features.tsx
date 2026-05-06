@@ -7,24 +7,16 @@ function Features() {
 
   const featureList = [
     {
-      heading: "Stats at a glance",
-      text: "Hours played, total plays, top songs, albums and artists – all visible the moment you open the app."
+      heading: "Redesigned Player",
+      text: "Dolby Atmos, lyrics, queue management, and artwork that bleeds edge to edge. The player Apple Music was always missing."
     },
     {
-      heading: "Milestones",
-      text: "See how many songs have crossed 25, 50, 100, 500 or 1,000 plays. Your rarest listens, surfaced."
+      heading: "Listening Stats",
+      text: "Play counts, milestones, and history tracking. See exactly how much you love (or overplay) your music."
     },
     {
-      heading: "History tracking",
-      text: "Your stats sync to the cloud so you can track how your listening changes over time."
-    },
-    {
-      heading: "Deep dive per song",
-      text: "Tap any song to see its full play history, how it ranks in your library, and when you last listened."
-    },
-    {
-      heading: "Full library breakdown",
-      text: "Artists, albums, songs, playlists – all counted, all sortable. Includes songs you've never played."
+      heading: "Full Library Browser",
+      text: "Every artist, album, song, and playlist — counted, sorted, and searchable. Includes songs you've never played."
     },
     {
       heading: "Shared Sessions",
@@ -40,6 +32,7 @@ function Features() {
 
   return (
     <div
+      id="features"
       ref={features.ref}
       className="py-16 flex flex-col items-center px-8 gap-4 md:gap-6"
     >
@@ -49,7 +42,7 @@ function Features() {
         <SectionHeader
           subheading="Features"
           heading="Built for people who actually care about their music"
-          description="Not a year-end recap. Not a playlist recommendation. Just your data, always on, always yours."
+          description="A complete Apple Music experience — everything the stock app should have been."
           className="max-w-2xl mx-auto"
         />
       </div>

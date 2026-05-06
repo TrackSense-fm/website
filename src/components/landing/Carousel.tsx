@@ -81,7 +81,7 @@ function Carousel() {
   return (
     <div
       ref={carousel.ref}
-      className={`py-16 bg-[#31326F]/5 flex flex-col items-center px-8 gap-4 md:gap-6 transition-all duration-700 ease-out ${
+      className={`py-16 bg-white/[0.03] flex flex-col items-center px-8 gap-4 md:gap-6 transition-all duration-700 ease-out ${
         sectionVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
       }`}
     >
@@ -100,7 +100,7 @@ function Carousel() {
         <button
           onClick={prev}
           disabled={active === 0}
-          className="w-0 md:min-w-10 md:w-10 h-10 ml-6 md:ml-12 rounded-full bg-[#31326F]/10 border border-[#31326F]/20 flex items-center justify-center text-[#31326F] disabled:opacity-20 hover:bg-[#31326F]/5 transition-all invisible md:visible"
+          className="w-0 md:min-w-10 md:w-10 h-10 ml-6 md:ml-12 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white disabled:opacity-20 hover:bg-white/15 transition-all invisible md:visible"
         >
           ←
         </button>
@@ -151,7 +151,7 @@ function Carousel() {
             }`}
           >
             <h2
-              className={`text-lg font-medium ts-purple leading-tight tracking-tight text-center transition-all duration-200 ${
+              className={`text-lg font-medium text-white leading-tight tracking-tight text-center transition-all duration-200 ${
                 textVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
               }`}
             >
@@ -164,7 +164,7 @@ function Carousel() {
         <button
           onClick={next}
           disabled={active === screenshots.length - 1}
-          className="w-0 md:min-w-10 md:w-10 h-10 mr-6 md:mr-12 rounded-full bg-[#31326F]/10 border border-[#31326F]/20 flex items-center justify-center text-[#31326F] disabled:opacity-20 hover:bg-[#31326F]/5 transition-all invisible md:visible"
+          className="w-0 md:min-w-10 md:w-10 h-10 mr-6 md:mr-12 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white disabled:opacity-20 hover:bg-white/15 transition-all invisible md:visible"
         >
           →
         </button>
@@ -184,8 +184,8 @@ function Carousel() {
               onClick={() => setActive(i)}
               className={`rounded-full transition-all duration-300 ${
                 i === active
-                  ? 'w-6 h-2.5 bg-[#31326F]'
-                  : 'w-2.5 h-2.5 bg-[#31326F] opacity-20 hover:opacity-40'
+                  ? 'w-6 h-2.5 bg-white'
+                  : 'w-2.5 h-2.5 bg-white opacity-20 hover:opacity-40'
               }`}
             />
           ))}

@@ -65,7 +65,7 @@ function Support() {
               <p className="text-white/50 text-sm leading-6 tracking-tight">Send me a message and I'll get back to you as soon as I can.</p>
               <Link
                 to="/feedback"
-                className="inline-block bg-white text-[#151420] px-5 py-2.5 rounded-xl font-semibold text-sm hover:bg-white/90 transition-colors text-center"
+                className="inline-block bg-white text-[#151420] px-5 py-2.5 rounded-full font-semibold text-sm hover:bg-white/90 transition-colors text-center"
               >
                 Get in touch
               </Link>

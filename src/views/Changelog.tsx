@@ -1,3 +1,4 @@
+import { useInView } from '../hooks/useInView'
 import SEO from '../components/SEO'
 
 type Change = { type: string; text: string }
@@ -5,18 +6,25 @@ type Release = { version: string; date: string; intro?: string; beta?: boolean; 
 
 const releases: Release[] = [
   {
-    version: "1.1.1",
+    version: "1.2.0",
     date: "",
     beta: true,
     changes: [
+      { type: "new", text: "Full app redesign with an updated visual language across every screen." },
+      { type: "new", text: "Universal Queue: your queue is now shared across every device signed into your account." },
+      { type: "new", text: "Shared Queue: send your queue to a friend for shared playback control." },
+      { type: "new", text: "TrackSense is now available on the web at web.tracksense.fm." },
       { type: "new", text: "Remove and reorder songs inside the queue." },
       { type: "new", text: "Tap on a song in the queue to play." },
+      { type: "new", text: "Recently Played: jump back into recently played songs, albums, and playlists from home." },
+      { type: "new", text: "Artist pages now show a bio pulled from Apple Music, plus your most-played tracks per artist." },
+      { type: "new", text: "Album pages now show the full track list with per-song play counts." },
     ]
   },
   {
     version: "1.1.0",
-    date: "In review",
-    beta: true,
+    date: "27 April 2026",
+    latest: true,
     changes: [
       // { type: "new", text: "Sessions: Create a session inside TrackSense to listen and get insights about your music." },
       // { type: "new", text: "Sessions can be directly accessed from the currently playing song or a dedicated tab." },
@@ -39,12 +47,12 @@ const releases: Release[] = [
       { type: "new", text: "Audio Quality card has been added to songs." },
       { type: "improved", text: "Layout changes in Song View. Stats and Insights are now separated, plus a shorter hero section." },
       { type: "improved", text: "Last synced moved into Settings." },
+      { type: "new", text: "Sort by Minutes: toggle between play count and minutes listened across all stats views." },
     ]
   },
   {
     version: "1.0.5",
     date: "15 April 2026",
-    latest: true,
     changes: [
       { type: "improved", text: "Redesigned the ellipsis (…) menu across the app." },
       { type: "improved", text: "Added Liquid Glass to bottom navigation." },
@@ -52,6 +60,7 @@ const releases: Release[] = [
       { type: "fixed", text: "Fixed marquee effect persisting on short text after a longer track title." },
       { type: "fixed", text: "Fixed sorting not working in Top Stats." },
       { type: "new", text: "Added sorting controls to extended Top Stats lists." },
+      { type: "new", text: "Sync progress shown step by step, with a completion timestamp when finished." },
       { type: "improved", text: "Improved design consistency across the app." },
     ]
   },
@@ -105,10 +114,17 @@ const releases: Release[] = [
     intro: "Initial release. TrackSense is now available on the App Store.",
     changes: [
       { type: "new", text: "Play counts, top tracks, and total listening time for your Apple Music library." },
+      { type: "new", text: "Library Totals: see your total plays, total hours, and the combined length of your entire library." },
+      { type: "new", text: "See the date you added any song to your library." },
+      { type: "new", text: "Last played date shown on every song and album." },
       { type: "new", text: "Deep dive into any song, album, artist, or playlist." },
       { type: "new", text: "History tracking with cloud sync to follow how your listening changes over time." },
       { type: "new", text: "Trends, milestones, graphs, and a full library browser." },
       { type: "new", text: "Now Playing screen with shuffle and repeat controls." },
+      { type: "new", text: "Stats at a Glance: access the current song's stats directly from the Now Playing screen." },
+      { type: "new", text: "Top Artists: rank your favourite artists by total plays or total minutes listened." },
+      { type: "new", text: "Dolby Atmos and spatial audio supported out of the box." },
+      { type: "new", text: "AirPlay support: stream to any AirPlay-compatible device without leaving the app." },
       { type: "new", text: "Add items to an existing playlist or create a new one directly from TrackSense." },
       { type: "new", text: "Play Next or Add to Queue directly from TrackSense." },
     ]
@@ -128,6 +144,8 @@ const typeLabel: Record<string, string> = {
 }
 
 function Changelog() {
+  const content = useInView()
+
   return (
     <>
       <SEO
@@ -135,25 +153,29 @@ function Changelog() {
         description="Every TrackSense release, documented. See what's new, improved, and fixed in the latest versions of the app."
         canonical="https://tracksense.fm/changelog"
       />
+
       {/* Hero */}
-      <div className="ts-bg-purple px-8 pt-32 pb-24">
-        <div className="max-w-2xl mx-auto text-left space-y-4">
-          <p className="text-white/50 text-xs tracking-tight uppercase tracking-widest font-bold">Updates</p>
-          <h1 className="text-4xl/11 font-bold text-white tracking-tight">Changelog</h1>
-          <div className="border-t border-white/15 pt-5">
-            <p className="text-white/80 text-sm/7">What's new in TrackSense. Every release, documented.</p>
-          </div>
+      <div className="ts-bg-purple px-8 pt-32 pb-16 flex flex-col items-center text-center">
+        <div className="flex flex-col gap-4 max-w-2xl mx-auto">
+          <p className="text-white/50 text-xs uppercase tracking-widest font-bold">Updates</p>
+          <h1 className="text-4xl/12 tracking-tight font-bold text-white">Changelog</h1>
+          <p className="text-base font-normal text-white/50">What's new in TrackSense. Every release, documented.</p>
         </div>
       </div>
 
       {/* Content */}
-      <div className="bg-[#151420] px-8 pt-12 pb-20 text-left">
-        <div className="max-w-2xl mx-auto">
+      <div className="px-8 pt-12 pb-20">
+        <div
+          ref={content.ref}
+          className={`max-w-2xl mx-auto transition-all duration-700 ease-out ${
+            content.inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+          }`}
+        >
           <div className="relative">
             {/* Timeline line */}
-            <div className="absolute left-[13px] top-2 bottom-2 w-px bg-white/10" />
+            <div className="absolute left-[calc(0.875rem-0.5px)] top-2 bottom-2 w-px bg-white/10" />
 
-            <div className="space-y-12">
+            <div className="space-y-12 text-left">
               {releases.map((release, i) => (
                 <div key={i} className="flex gap-6">
                   {/* Dot */}
@@ -166,13 +188,13 @@ function Changelog() {
                     <div className="flex flex-wrap items-center gap-3 mb-4">
                       <span className="text-xl font-bold text-white tracking-tight">v{release.version}</span>
                       {release.beta && (
-                        <span className="text-xs tracking-tight font-bold px-2.5 py-1 rounded-full bg-violet-500/20 text-violet-300">Beta</span>
+                        <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-violet-500/20 text-violet-300">Beta</span>
                       )}
                       {release.latest && (
-                        <span className="text-xs tracking-tight font-bold px-2.5 py-1 rounded-full bg-green-500/20 text-green-300">Latest</span>
+                        <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-green-500/20 text-green-300">Latest</span>
                       )}
                       {release.soon && (
-                        <span className="text-xs tracking-tight font-bold px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300">Coming Soon</span>
+                        <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300">Coming Soon</span>
                       )}
                       <span className="text-sm tracking-tight text-white/40">{release.date}</span>
                     </div>
@@ -182,7 +204,7 @@ function Changelog() {
                     <ul className="space-y-3">
                       {release.changes.map((change, j) => (
                         <li key={j} className="flex items-start gap-3">
-                          <span className={`text-xs tracking-tight font-bold px-2.5 py-1 rounded-full mt-0.5 flex-shrink-0 ${typeStyles[change.type]}`}>
+                          <span className={`text-xs font-bold px-2.5 py-1 rounded-full mt-0.5 flex-shrink-0 ${typeStyles[change.type]}`}>
                             {typeLabel[change.type]}
                           </span>
                           <p className="text-white/60 text-sm/7 tracking-tight">{change.text}</p>
@@ -194,23 +216,6 @@ function Changelog() {
               ))}
             </div>
           </div>
-        </div>
-      </div>
-
-      {/* Bottom */}
-      <div className="bg-[#151420] px-8 pt-16 pb-24 text-left border-t border-white/10">
-        <div className="max-w-2xl mx-auto space-y-3">
-          <p className="text-white/50 text-xs tracking-tight uppercase tracking-widest font-bold">Stay in the loop</p>
-          <h2 className="text-2xl font-bold text-white tracking-tight">Follow along</h2>
-          <p className="text-white/70 text-sm/7">Updates are posted on Instagram as they ship.</p>
-          <a
-            href="https://instagram.com/tracksense.fm"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block mt-2 bg-white text-[#151420] px-6 py-2.5 rounded-lg font-semibold text-sm hover:bg-white/90 transition-colors"
-          >
-            @tracksense.fm
-          </a>
         </div>
       </div>
     </>

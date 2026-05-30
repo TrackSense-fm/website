@@ -17,7 +17,7 @@ function Footer() {
               <span className='text-base text-white font-medium tracking-tight text-white/70'>TrackSense.fm</span>
             </div>
             <p className='text-white/50 text-sm/6 tracking-tight text-center sm:text-left max-w-xs'>
-              The ultimate Apple Music experience. Player, stats, and sharing in one app.
+              The ultimate Apple Music experience.
             </p>
           </div>
 

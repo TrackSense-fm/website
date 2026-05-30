@@ -1,8 +1,8 @@
 import { useInView } from "../../hooks/useInView"
 import AppStoreButton from '../AppStoreButton';
-import LibraryView from '../../assets/LibraryView.png';
-import NowPlaying from '../../assets/NowPlaying.png';
-import StatsView from '../../assets/StatsView.png';
+import LibraryView from '../../assets/screenshots/LibraryView.png';
+import NowPlaying from '../../assets/screenshots/NowPlaying.png';
+import StatsView from '../../assets/screenshots/StatsView.png';
 
 function Hero(
   {navBarTrigger} : {

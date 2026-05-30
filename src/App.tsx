@@ -22,7 +22,7 @@ function App() {
   
   return (
     <>
-      <NavBar trigger={navBarToggleTrigger} />
+      <NavBar />
       <Routes>
         <Route path="/" element={<Home key={location.key} navBarTrigger={navBarToggleTrigger} />} />
         <Route path="/stats" element={<Stats />} />

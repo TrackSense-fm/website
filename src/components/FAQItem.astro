@@ -5,9 +5,9 @@ interface Props {
 }
 const { question, answer } = Astro.props
 ---
-<div class="faq-item cursor-pointer border-b border-white/10 pt-3 pb-5">
+<div class="faq-item cursor-pointer border-b border-white/10 pt-3 pb-3">
   <div class="flex items-center justify-between gap-6">
-    <p class="text-white font-medium text-left text-base tracking-tight">{question}</p>
+    <p class="text-white font-bold text-left text-sm tracking-tight">{question}</p>
     <span class="faq-icon text-white/40 text-xl font-light flex-shrink-0">+</span>
   </div>
   <div class="faq-content">

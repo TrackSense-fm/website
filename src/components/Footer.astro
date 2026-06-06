@@ -6,14 +6,19 @@ import Logo from '../assets/logo.png'
     <div class="safe-area mx-auto flex flex-col gap-12">
 
       <div class="flex flex-col sm:flex-row justify-between gap-10">
-        <div class="flex flex-col gap-4 items-center sm:items-start">
-          <div class="flex items-center gap-2">
-            <img src={Logo.src} class="h-8 rounded-lg" alt="TrackSense logo" />
-            <span class="text-base text-white font-medium tracking-tight text-white/70">TrackSense.fm</span>
-          </div>
+        <div class="flex flex-col gap-2 items-center sm:items-start">
+          <img src={Logo.src} class="h-8 rounded-lg" alt="TrackSense logo" />
           <p class="text-white/50 text-sm/6 tracking-tight text-center sm:text-left max-w-xs">
             The ultimate Apple Music experience.
           </p>
+          <a
+            href="https://apps.apple.com/us/app/tracksense-fm/id6761087583"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-2 inline-block bg-white text-[#151420] text-xs font-bold px-4 py-2 rounded-full hover:bg-white/90 transition-colors tracking-tight"
+          >
+            Download on the App Store
+          </a>
         </div>
 
         <div class="flex gap-12 justify-center sm:justify-end">
@@ -46,14 +51,14 @@ import Logo from '../assets/logo.png'
 
       <div class="border-t border-white/10"></div>
 
-      <div class="flex flex-col md:flex-row justify-between gap-3">
+      <div class="flex flex-col md:flex-row justify-between gap-4">
         <div class="flex flex-col gap-1 text-center md:text-left">
-          <p class="text-white/40 text-sm tracking-tight">© 2026 TrackSense.fm. All rights reserved.</p>
+          <p class="text-white/40 text-sm tracking-tight font-bold">© 2026 TrackSense.fm. All rights reserved.</p>
           <p class="text-white/30 text-sm tracking-tight">Built with ♥ by Russ</p>
+          <p class="text-white/25 text-xs tracking-tight leading-5 mt-2 max-w-sm">
+            TrackSense.fm is independent and not affiliated with Apple Inc. Apple Music, Apple, and the App Store are trademarks of Apple Inc.
+          </p>
         </div>
-        <p class="text-white/30 text-xs text-center md:text-right max-w-md tracking-tight leading-6">
-          TrackSense.fm is independent and not affiliated with Apple Inc. Apple Music, Apple, and the App Store are trademarks of Apple Inc.
-        </p>
       </div>
 
     </div>

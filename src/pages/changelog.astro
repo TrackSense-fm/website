@@ -6,25 +6,38 @@ type Release = { version: string; date: string; intro?: string; beta?: boolean; 
 
 const releases: Release[] = [
   {
-    version: "1.2.0",
+    version: "1.2.1",
     date: "",
     beta: true,
     changes: [
+      { type: "new", text: "Tap on a song in the queue to play." },
+      { type: "new", text: "Shared Queue: send your queue to a friend for shared playback control." },
+      { type: "new", text: "Remove and reorder songs inside the queue." },
+    ]
+  },
+  {
+    version: "1.2.0",
+    date: "5 June 2026",
+    latest: true,
+    changes: [
       { type: "new", text: "Full app redesign with an updated visual language across every screen." },
       { type: "new", text: "Universal Queue: your queue is now shared across every device signed into your account." },
-      { type: "new", text: "Shared Queue: send your queue to a friend for shared playback control." },
       { type: "new", text: "TrackSense is now available on the web at web.tracksense.fm." },
-      { type: "new", text: "Remove and reorder songs inside the queue." },
-      { type: "new", text: "Tap on a song in the queue to play." },
       { type: "new", text: "Recently Played: jump back into recently played songs, albums, and playlists from home." },
       { type: "new", text: "Artist pages now show a bio pulled from Apple Music, plus your most-played tracks per artist." },
       { type: "new", text: "Album pages now show the full track list with per-song play counts." },
+      { type: "improved", text: "Performance improvements across the app." },
+      { type: "improved", text: "Quicker load times throughout the app." },
+      { type: "new", text: "Songs, Albums, Artists, and Playlists each have their own dedicated screen instead of sharing with the recents page." },
+      { type: "new", text: "Search now stores previous searches for quick access." },
+      { type: "improved", text: "Search results now surface the best matches at the top, regardless of type." },
+      { type: "new", text: "Control playback remotely from another device." },
+      { type: "new", text: "Use auth codes to sign in to your account on another device." },
     ]
   },
   {
     version: "1.1.0",
     date: "27 April 2026",
-    latest: true,
     changes: [
       { type: "new", text: "TrackSense.fm runs in its own environment, independent of the system music player." },
       { type: "new", text: "Search through your library. Can be separated into Songs, Albums, Artists, and Playlists" },

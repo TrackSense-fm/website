@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import type { ImageMetadata } from 'astro'
 import { useInView } from '../hooks/useInView'
 import CTA from '../components/landing/CTA'
-import SEO from '../components/SEO'
 import NowPlaying from '../assets/screenshots/NowPlaying.png'
 import StatsView from '../assets/screenshots/StatsView.png'
 import LibraryView from '../assets/screenshots/LibraryView.png'
@@ -13,7 +12,7 @@ type Section = {
   tag: string
   heading: string
   description: string
-  image: string | null
+  image: ImageMetadata | null
   imageAlt: string | null
   badge?: string
   features: Feature[]
@@ -201,7 +200,7 @@ function FeatureSection({ section }: { section: Section }) {
         </div>
 
         {section.image && (
-          <img src={section.image} alt={section.imageAlt ?? ''} className="w-80 mx-auto md:mx-0 md:w-64 rounded-3xl shadow-2xl shrink-0 md:self-start" />
+          <img src={section.image.src} alt={section.imageAlt ?? ''} className="w-80 mx-auto md:mx-0 md:w-64 rounded-3xl shadow-2xl shrink-0 md:self-start" />
         )}
       </div>
     </div>
@@ -238,12 +237,6 @@ function Features() {
 
   return (
     <>
-      <SEO
-        title="Features – TrackSense"
-        description="A redesigned player, real listening stats, shared sessions, and more. Everything Apple Music should have been."
-        canonical="https://tracksense.fm/features"
-      />
-
       {/* Hero */}
       <div className="ts-bg-purple px-8 pt-32 pb-10 flex flex-col items-center text-center">
         <div
@@ -255,7 +248,7 @@ function Features() {
           <p className="text-white/50 text-xs uppercase tracking-widest font-bold">Features</p>
           <h1 className="text-4xl/12 tracking-tight font-bold text-white">Built for people who actually care about their music</h1>
           <p className="text-base md:text-lg font-normal text-white/50">A complete Apple Music experience, everything the stock app should have been.</p>
-          <Link to="/changelog" className="text-sm text-white/40 hover:text-white/70 transition-colors tracking-tight">See what's new →</Link>
+          <a href="/changelog" className="text-sm text-white/40 hover:text-white/70 transition-colors tracking-tight">See what's new →</a>
         </div>
       </div>
 

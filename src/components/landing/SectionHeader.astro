@@ -1,0 +1,20 @@
+---
+interface Props {
+  subheading?: string
+  heading: string
+  description?: string
+  className?: string
+}
+const { subheading, heading, description, className = '' } = Astro.props
+---
+<div class={`flex flex-col gap-4 ${className}`}>
+  <div class="flex flex-col gap-2">
+    {subheading && (
+      <h2 class="text-sm uppercase font-bold text-white/50 tracking-widest">{subheading}</h2>
+    )}
+    <h1 class="text-4xl/11 tracking-tight font-bold text-white">{heading}</h1>
+  </div>
+  {description && (
+    <p class="text-base/7 tracking-tight text-white/70">{description}</p>
+  )}
+</div>

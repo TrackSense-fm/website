@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro'
+import AppStoreButton from '../components/AppStoreButton.astro'
+import SectionHeader from '../components/landing/SectionHeader.astro'
+import FeatureCard from '../components/landing/FeatureCard.astro'
+import CTA from '../components/landing/CTA.astro'
+import Carousel from '../components/landing/Carousel'
+
+const statsFeatures = [
+  { heading: "Stats at a glance", text: "Hours played, total plays, top songs, albums and artists, all visible the moment you open the app." },
+  { heading: "Milestones", text: "See how many songs have crossed 25, 50, 100, 500 or 1,000 plays. Your rarest listens, surfaced." },
+  { heading: "History tracking", text: "Your stats sync to the cloud so you can track how your listening changes over time." },
+  { heading: "Deep dive per song", text: "Tap any song to see its full play history, how it ranks in your library, and when you last listened." },
+  { heading: "Full library breakdown", text: "Artists, albums, songs, playlists, all counted, all sortable. Includes songs you've never played." },
+]
+---
+<Base
+  title="Listening Stats – TrackSense"
+  description="See exactly how many times you've played your Apple Music songs. Play counts, top tracks, milestones, and listening history, always on."
+  canonical="https://tracksense.fm/stats"
+>
+  <div class="ts-bg-purple px-8 pt-32 pb-16 flex flex-col items-center text-center">
+    <div data-animate class="flex flex-col gap-6 max-w-2xl mx-auto">
+      <div class="flex flex-col gap-4">
+        <p class="text-white/50 text-xs uppercase tracking-widest font-bold">Listening Stats</p>
+        <h1 class="text-4xl/12 tracking-tight font-bold text-white">You've played that song way more times than you'd like to admit.</h1>
+        <p class="text-white/70 text-lg tracking-tight">TrackSense shows you exactly how many.</p>
+      </div>
+      <div class="flex flex-col items-center gap-2">
+        <AppStoreButton className="h-14" />
+        <p class="text-white/50 text-sm tracking-tight">Requires Apple Music · iPhone only · Free</p>
+      </div>
+    </div>
+  </div>
+
+  <Carousel client:load />
+
+  <div data-animate class="py-16 flex flex-col items-center px-8 gap-4 md:gap-6">
+    <SectionHeader
+      subheading="What you get"
+      heading="Every stat that matters"
+      description="Not a year-end recap. Not a playlist recommendation. Just your data, always on, always yours."
+      className="max-w-2xl mx-auto"
+    />
+    <div class="max-w-[920px] mx-auto w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        {statsFeatures.map((f, i) => (
+          <div data-animate data-delay={i * 75}>
+            <FeatureCard heading={f.heading} text={f.text} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <CTA />
+</Base>

@@ -35,19 +35,15 @@
   }
 }
 
-#root {
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-
 body {
   margin: 0;
   background-color: #151420;
   color: white;
+  max-width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
 }
 
 .ts-purple {
@@ -61,4 +57,38 @@ body {
 .safe-area {
   max-width: 920px;
   width: 100%;
+}
+
+/* Scroll-triggered entrance animations */
+[data-animate] {
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+[data-animate].in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* FAQ accordion */
+.faq-item .faq-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.3s ease-in-out, opacity 0.3s ease-in-out;
+}
+
+.faq-item.expanded .faq-content {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.faq-item .faq-icon {
+  transition: transform 0.3s;
+  display: inline-block;
+}
+
+.faq-item.expanded .faq-icon {
+  transform: rotate(45deg);
 }

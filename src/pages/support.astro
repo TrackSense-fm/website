@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro'
+import FAQItem from '../components/FAQItem.astro'
+
+const topics = [
+  {
+    question: "My play counts aren't updating",
+    answer: "Your play counts update automatically from Apple Music. If your history or insights aren't up to date, tap Sync. This uploads your latest data to the cloud, which is what powers your listening history and insights."
+  },
+  {
+    question: "The app says I need an Apple Music subscription",
+    answer: "TrackSense reads your listening history directly from Apple Music. An active Apple Music subscription is required to access this data."
+  },
+  {
+    question: "My stats look wrong or incomplete",
+    answer: "Apple Music only tracks plays made while the app is active, so plays from other sources or older history may not be included. Try syncing again and give it a moment to process."
+  },
+  {
+    question: "I want to delete my data",
+    answer: "Deleting the app removes all local data. To permanently delete your cloud data and account, email me at russ@tracksense.fm and I'll handle it promptly."
+  },
+  {
+    question: "The app crashed or something isn't working",
+    answer: "Try force-quitting and reopening the app. If the issue persists, reach out via the feedback page and I'll look into it."
+  }
+]
+---
+<Base
+  title="Support – TrackSense"
+  description="Need help with TrackSense? Find answers to common questions about play counts, syncing, Apple Music, and data privacy."
+  canonical="https://tracksense.fm/support"
+>
+  <div class="ts-bg-purple px-8 pt-32 pb-16 flex flex-col items-center text-center">
+    <div class="flex flex-col gap-4 max-w-2xl mx-auto">
+      <p class="text-white/50 text-xs uppercase tracking-widest font-bold">Support</p>
+      <h1 class="text-4xl/12 tracking-tight font-bold text-white">Having trouble?</h1>
+      <p class="text-base font-normal text-white/50">Check the common questions below. If you're still stuck, I'm happy to help.</p>
+    </div>
+  </div>
+
+  <div class="px-8 py-16">
+    <div data-animate class="max-w-[920px] mx-auto flex flex-col md:flex-row gap-12 text-left">
+      <div class="md:w-64 flex-shrink-0 flex flex-col gap-6">
+        <div class="flex flex-col gap-2">
+          <p class="text-white/40 text-xs uppercase tracking-widest font-bold">Common questions</p>
+          <p class="text-white/50 text-sm leading-6 tracking-tight">The most frequent issues, answered.</p>
+        </div>
+        <div class="border-t border-white/10 pt-5 flex flex-col gap-3">
+          <p class="text-white/40 text-xs uppercase tracking-widest font-bold">Still stuck?</p>
+          <p class="text-white/50 text-sm leading-6 tracking-tight">Send me a message and I'll get back to you as soon as I can.</p>
+          <a
+            href="/feedback"
+            class="inline-block bg-white text-[#151420] px-5 py-2.5 rounded-full font-semibold text-sm hover:bg-white/90 transition-colors text-center"
+          >
+            Get in touch
+          </a>
+        </div>
+      </div>
+
+      <div class="flex-1">
+        {topics.map(topic => (
+          <FAQItem question={topic.question} answer={topic.answer} />
+        ))}
+      </div>
+    </div>
+  </div>
+</Base>

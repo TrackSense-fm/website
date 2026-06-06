@@ -1,5 +1,5 @@
-import { useInView } from '../hooks/useInView'
-import SEO from '../components/SEO'
+---
+import Base from '../layouts/Base.astro'
 
 type Change = { type: string; text: string }
 type Release = { version: string; date: string; intro?: string; beta?: boolean; latest?: boolean; soon?: boolean; changes: Change[] }
@@ -26,8 +26,6 @@ const releases: Release[] = [
     date: "27 April 2026",
     latest: true,
     changes: [
-      // { type: "new", text: "Sessions: Create a session inside TrackSense to listen and get insights about your music." },
-      // { type: "new", text: "Sessions can be directly accessed from the currently playing song or a dedicated tab." },
       { type: "new", text: "TrackSense.fm runs in its own environment, independent of the system music player." },
       { type: "new", text: "Search through your library. Can be separated into Songs, Albums, Artists, and Playlists" },
       { type: "new", text: "Settings section added." },
@@ -142,84 +140,64 @@ const typeLabel: Record<string, string> = {
   improved: "Improved",
   fixed:    "Fixed",
 }
+---
+<Base
+  title="Changelog – TrackSense"
+  description="Every TrackSense release, documented. See what's new, improved, and fixed in the latest versions of the app."
+  canonical="https://tracksense.fm/changelog"
+>
+  <div class="ts-bg-purple px-8 pt-32 pb-16 flex flex-col items-center text-center">
+    <div class="flex flex-col gap-4 max-w-2xl mx-auto">
+      <p class="text-white/50 text-xs uppercase tracking-widest font-bold">Updates</p>
+      <h1 class="text-4xl/12 tracking-tight font-bold text-white">Changelog</h1>
+      <p class="text-base font-normal text-white/50">What's new in TrackSense. Every release, documented.</p>
+    </div>
+  </div>
 
-function Changelog() {
-  const content = useInView()
+  <div class="px-8 pt-12 pb-20">
+    <div data-animate class="max-w-2xl mx-auto">
+      <div class="relative">
+        <div class="absolute left-[calc(0.875rem-0.5px)] top-2 bottom-2 w-px bg-white/10"></div>
 
-  return (
-    <>
-      <SEO
-        title="Changelog – TrackSense"
-        description="Every TrackSense release, documented. See what's new, improved, and fixed in the latest versions of the app."
-        canonical="https://tracksense.fm/changelog"
-      />
+        <div class="space-y-12 text-left">
+          {releases.map((release, i) => (
+            <div class="flex gap-6">
+              <div class="flex-shrink-0 w-7 flex flex-col items-center mt-[7px]">
+                <div class={`w-3.5 h-3.5 rounded-full border-2 border-white/50 ${i === 0 ? 'bg-white' : 'bg-[#151420]'}`}></div>
+              </div>
 
-      {/* Hero */}
-      <div className="ts-bg-purple px-8 pt-32 pb-16 flex flex-col items-center text-center">
-        <div className="flex flex-col gap-4 max-w-2xl mx-auto">
-          <p className="text-white/50 text-xs uppercase tracking-widest font-bold">Updates</p>
-          <h1 className="text-4xl/12 tracking-tight font-bold text-white">Changelog</h1>
-          <p className="text-base font-normal text-white/50">What's new in TrackSense. Every release, documented.</p>
-        </div>
-      </div>
-
-      {/* Content */}
-      <div className="px-8 pt-12 pb-20">
-        <div
-          ref={content.ref}
-          className={`max-w-2xl mx-auto transition-all duration-700 ease-out ${
-            content.inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
-          }`}
-        >
-          <div className="relative">
-            {/* Timeline line */}
-            <div className="absolute left-[calc(0.875rem-0.5px)] top-2 bottom-2 w-px bg-white/10" />
-
-            <div className="space-y-12 text-left">
-              {releases.map((release, i) => (
-                <div key={i} className="flex gap-6">
-                  {/* Dot */}
-                  <div className="flex-shrink-0 w-7 flex flex-col items-center mt-[7px]">
-                    <div className={`w-3.5 h-3.5 rounded-full border-2 border-white/50 ${i === 0 ? 'bg-white' : 'bg-[#151420]'}`} />
-                  </div>
-
-                  {/* Entry */}
-                  <div className="flex-1 pb-2">
-                    <div className="flex flex-wrap items-center gap-3 mb-4">
-                      <span className="text-xl font-bold text-white tracking-tight">v{release.version}</span>
-                      {release.beta && (
-                        <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-violet-500/20 text-violet-300">Beta</span>
-                      )}
-                      {release.latest && (
-                        <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-green-500/20 text-green-300">Latest</span>
-                      )}
-                      {release.soon && (
-                        <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300">Coming Soon</span>
-                      )}
-                      <span className="text-sm tracking-tight text-white/40">{release.date}</span>
-                    </div>
-                    {release.intro && (
-                      <p className="text-white/60 text-sm/6 tracking-tight mb-4">{release.intro}</p>
-                    )}
-                    <ul className="space-y-3">
-                      {release.changes.map((change, j) => (
-                        <li key={j} className="flex items-start gap-3">
-                          <span className={`text-xs font-bold px-2.5 py-1 rounded-full mt-0.5 flex-shrink-0 ${typeStyles[change.type]}`}>
-                            {typeLabel[change.type]}
-                          </span>
-                          <p className="text-white/60 text-sm/7 tracking-tight">{change.text}</p>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+              <div class="flex-1 pb-2">
+                <div class="flex flex-wrap items-center gap-3 mb-4">
+                  <span class="text-xl font-bold text-white tracking-tight">v{release.version}</span>
+                  {release.beta && (
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-violet-500/20 text-violet-300">Beta</span>
+                  )}
+                  {release.latest && (
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-green-500/20 text-green-300">Latest</span>
+                  )}
+                  {release.soon && (
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300">Coming Soon</span>
+                  )}
+                  <span class="text-sm tracking-tight text-white/40">{release.date}</span>
                 </div>
-              ))}
+                {release.intro && (
+                  <p class="text-white/60 text-sm/6 tracking-tight mb-4">{release.intro}</p>
+                )}
+                <ul class="space-y-3">
+                  {release.changes.map(change => (
+                    <li class="flex items-start gap-3">
+                      <span class={`text-xs font-bold px-2.5 py-1 rounded-full mt-0.5 flex-shrink-0 ${typeStyles[change.type]}`}>
+                        {typeLabel[change.type]}
+                      </span>
+                      <p class="text-white/60 text-sm/7 tracking-tight">{change.text}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
-          </div>
+          ))}
         </div>
       </div>
-    </>
-  )
-}
-
-export default Changelog
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,49 @@
+---
+import AppStoreButton from '../AppStoreButton.astro'
+import LibraryView from '../../assets/screenshots/LibraryView.png'
+import NowPlaying from '../../assets/screenshots/NowPlaying.png'
+import StatsView from '../../assets/screenshots/StatsView.png'
+---
+<div class="flex flex-col ts-bg-purple px-8 pt-32 pb-24 items-center text-center">
+  <div
+    data-animate
+    class="flex flex-col items-center gap-10 max-w-2xl mx-auto"
+    style="transition-delay: 100ms"
+  >
+    <div class="flex flex-col gap-4">
+      <h1 class="text-4xl/12 tracking-tight text-white font-bold">
+        Apple Music is great.<br /><span class="text-white/30">Its app, less so.</span>
+      </h1>
+      <h2 class="text-base md:text-lg font-normal text-white/50">So, here's a better one.</h2>
+    </div>
+    <div data-animate data-delay="200" class="flex flex-col items-center gap-3">
+      <AppStoreButton className="h-14" />
+      <a
+        href="https://web.tracksense.fm"
+        target="_blank"
+        class="text-white/50 hover:text-white/80 text-sm transition-colors"
+      >Try the web app</a>
+    </div>
+    <div
+      data-animate
+      class="relative flex items-center justify-center"
+      data-delay="400"
+    >
+      <img
+        src={StatsView.src}
+        alt="TrackSense stats view"
+        class="w-44 md:w-56 rounded-3xl shadow-2xl absolute -left-28 md:-left-36 -rotate-6"
+      />
+      <img
+        src={LibraryView.src}
+        alt="TrackSense library view"
+        class="w-48 md:w-64 rounded-3xl shadow-2xl relative z-10"
+      />
+      <img
+        src={NowPlaying.src}
+        alt="TrackSense now playing"
+        class="w-44 md:w-56 rounded-3xl shadow-2xl absolute -right-28 md:-right-36 rotate-6"
+      />
+    </div>
+  </div>
+</div>

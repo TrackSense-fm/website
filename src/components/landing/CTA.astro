@@ -1,0 +1,17 @@
+---
+import AppStoreButton from '../AppStoreButton.astro'
+---
+<div class="px-8 py-16 flex flex-col items-center text-center">
+  <div data-animate class="flex flex-col items-center gap-6">
+    <div class="flex flex-col gap-3">
+      <h2 class="text-3xl font-bold text-white tracking-tight">Give it a try.</h2>
+      <p class="text-white/50 text-base leading-6 tracking-tight max-w-sm">I think you'll like it.</p>
+    </div>
+    <AppStoreButton className="h-14" />
+    <a
+      href="https://web.tracksense.fm"
+      target="_blank"
+      class="text-white/50 hover:text-white/80 text-sm transition-colors"
+    >Try the web app</a>
+  </div>
+</div>

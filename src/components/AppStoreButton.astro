@@ -1,0 +1,11 @@
+---
+import AppStoreButtonImg from '../assets/AppStoreButton.svg'
+
+interface Props {
+  className?: string
+}
+const { className = 'h-14' } = Astro.props
+---
+<a class="cursor-pointer" href="https://apps.apple.com/us/app/tracksense-fm/id6761087583" target="_blank">
+  <img class={className} src={AppStoreButtonImg.src} alt="Download on the App Store" />
+</a>

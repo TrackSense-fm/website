@@ -1,0 +1,118 @@
+---
+import HeaderLogo from './HeaderLogo.astro'
+---
+<header class="fixed top-0 left-0 right-0 z-50 bg-[#151420]/90 backdrop-blur-md border-b border-white/10">
+  <div class="safe-area mx-auto flex items-center justify-between px-8 py-4">
+    <div class="flex gap-3 items-center text-white">
+      <button
+        id="menu-toggle"
+        class="md:hidden flex flex-col gap-1 p-1 cursor-pointer"
+        aria-label="Open menu"
+        aria-expanded="false"
+      >
+        <span id="bar1" class="block w-4 h-0.5 bg-white transition-transform duration-200"></span>
+        <span id="bar2" class="block w-4 h-0.5 bg-white transition-opacity duration-200"></span>
+        <span id="bar3" class="block w-4 h-0.5 bg-white transition-transform duration-200"></span>
+      </button>
+      <HeaderLogo />
+    </div>
+
+    <div class="flex gap-6 items-center text-sm font-medium tracking-tight">
+      <a href="/features" class="hidden md:block text-white/60 hover:text-white transition-colors">Features</a>
+      <a href="/support" class="hidden md:block text-white/60 hover:text-white transition-colors">Support</a>
+      <a href="https://web.tracksense.fm" target="_blank" class="hidden md:block text-white/60 hover:text-white transition-colors">Web App</a>
+      <a
+        id="download-btn"
+        href="https://apps.apple.com/us/app/tracksense-fm/id6761087583"
+        target="_blank"
+        class="transition-opacity duration-300"
+      >
+        <button class="bg-white text-[#151420] px-6 py-2 rounded-full font-bold cursor-pointer">Download</button>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div
+  id="mobile-menu"
+  class="md:hidden fixed inset-0 z-40 bg-[#151420] flex flex-col px-8 pt-24 pb-12 opacity-0 pointer-events-none transition-all duration-300"
+>
+  <nav class="flex flex-col gap-8 flex-1">
+    <a
+      href="/features"
+      id="mobile-features"
+      class="text-3xl font-bold text-white/80 hover:text-white transition-all duration-300 opacity-0 translate-y-4"
+    >Features</a>
+    <a
+      href="/support"
+      id="mobile-support"
+      class="text-3xl font-bold text-white/80 hover:text-white transition-all duration-300 delay-75 opacity-0 translate-y-4"
+    >Support</a>
+    <a
+      href="https://web.tracksense.fm"
+      id="mobile-webapp"
+      target="_blank"
+      class="text-3xl font-bold text-white/80 hover:text-white transition-all duration-300 delay-100 opacity-0 translate-y-4"
+    >Web App</a>
+  </nav>
+  <a href="https://apps.apple.com/us/app/tracksense-fm/id6761087583" target="_blank">
+    <button class="w-full bg-white text-[#151420] py-4 rounded-2xl text-lg font-bold cursor-pointer">
+      Download on the App Store
+    </button>
+  </a>
+</div>
+
+<script>
+  let navController: AbortController | null = null
+
+  function initNavBar() {
+    navController?.abort()
+    navController = new AbortController()
+    const { signal } = navController
+    const toggle = document.getElementById('menu-toggle')
+    const menu = document.getElementById('mobile-menu')
+    const bar1 = document.getElementById('bar1')
+    const bar2 = document.getElementById('bar2')
+    const bar3 = document.getElementById('bar3')
+    const downloadBtn = document.getElementById('download-btn')
+    const mobileFeatures = document.getElementById('mobile-features')
+    const mobileSupport = document.getElementById('mobile-support')
+    const mobileWebApp = document.getElementById('mobile-webapp')
+    let menuOpen = false
+
+    function setMenuOpen(open: boolean) {
+      menuOpen = open
+      toggle?.setAttribute('aria-label', open ? 'Close menu' : 'Open menu')
+      toggle?.setAttribute('aria-expanded', String(open))
+
+      if (open) {
+        menu?.classList.remove('opacity-0', 'pointer-events-none')
+        bar1?.classList.add('translate-y-1.5', 'rotate-45')
+        bar2?.classList.add('opacity-0')
+        bar3?.classList.add('-translate-y-1.5', '-rotate-45')
+        downloadBtn?.classList.add('opacity-0', 'pointer-events-none')
+        requestAnimationFrame(() => {
+          mobileFeatures?.classList.remove('opacity-0', 'translate-y-4')
+          mobileSupport?.classList.remove('opacity-0', 'translate-y-4')
+          mobileWebApp?.classList.remove('opacity-0', 'translate-y-4')
+        })
+      } else {
+        menu?.classList.add('opacity-0', 'pointer-events-none')
+        bar1?.classList.remove('translate-y-1.5', 'rotate-45')
+        bar2?.classList.remove('opacity-0')
+        bar3?.classList.remove('-translate-y-1.5', '-rotate-45')
+        downloadBtn?.classList.remove('opacity-0', 'pointer-events-none')
+        mobileFeatures?.classList.add('opacity-0', 'translate-y-4')
+        mobileSupport?.classList.add('opacity-0', 'translate-y-4')
+        mobileWebApp?.classList.add('opacity-0', 'translate-y-4')
+      }
+    }
+
+    toggle?.addEventListener('click', () => setMenuOpen(!menuOpen), { signal })
+    mobileFeatures?.addEventListener('click', () => setMenuOpen(false), { signal })
+    mobileSupport?.addEventListener('click', () => setMenuOpen(false), { signal })
+    mobileWebApp?.addEventListener('click', () => setMenuOpen(false), { signal })
+  }
+
+  document.addEventListener('astro:page-load', initNavBar)
+</script>

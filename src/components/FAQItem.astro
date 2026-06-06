@@ -1,0 +1,33 @@
+---
+interface Props {
+  question: string
+  answer: string
+}
+const { question, answer } = Astro.props
+---
+<div class="faq-item cursor-pointer border-b border-white/10 pt-3 pb-5">
+  <div class="flex items-center justify-between gap-6">
+    <p class="text-white font-medium text-left text-base tracking-tight">{question}</p>
+    <span class="faq-icon text-white/40 text-xl font-light flex-shrink-0">+</span>
+  </div>
+  <div class="faq-content">
+    <div class="overflow-hidden">
+      <p class="text-white/50 text-sm/7 text-left pt-3 tracking-tight">{answer}</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  let faqController: AbortController | null = null
+
+  function initFAQ() {
+    faqController?.abort()
+    faqController = new AbortController()
+    const { signal } = faqController
+    document.querySelectorAll('.faq-item').forEach(item => {
+      item.addEventListener('click', () => item.classList.toggle('expanded'), { signal })
+    })
+  }
+
+  document.addEventListener('astro:page-load', initFAQ)
+</script>

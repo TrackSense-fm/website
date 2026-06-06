@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import type { ImageMetadata } from 'astro'
 import screenshot1 from '../../assets/screenshots/carousel/phone1.png'
 import screenshot2 from '../../assets/screenshots/carousel/phone2.png'
 import screenshot3 from '../../assets/screenshots/carousel/phone3.png'
@@ -8,7 +9,7 @@ import screenshot6 from '../../assets/screenshots/carousel/phone6.png'
 import { useInView } from '../../hooks/useInView'
 import SectionHeader from './SectionHeader'
 
-const screenshots = [
+const screenshots: { image: ImageMetadata; heading: string; description: string }[] = [
   {
     image: screenshot1,
     heading: "Make sense of your music",
@@ -128,7 +129,7 @@ function Carousel() {
               return (
                 <img
                   key={i}
-                  src={s.image}
+                  src={s.image.src}
                   alt={s.heading}
                   // ✅ ADDED: clicking a side slide jumps directly to it
                   onClick={() => setActive(i)}

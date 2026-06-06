@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro'
+---
+<Base
+  title="Feedback – TrackSense"
+  description="Share your thoughts on TrackSense. We'd love to hear from you."
+  canonical="https://tracksense.fm/feedback"
+>
+  <div class="ts-bg-purple px-8 pt-32 pb-16 flex flex-col items-center text-center">
+    <div class="flex flex-col gap-4 max-w-2xl mx-auto">
+      <p class="text-white/50 text-xs uppercase tracking-widest font-bold">Feedback</p>
+      <h1 class="text-4xl/12 tracking-tight font-bold text-white">I'd love to hear from you.</h1>
+      <p class="text-base font-normal text-white/50">Whether it's a bug, a feature request, or just a thought, it all helps.</p>
+    </div>
+  </div>
+
+  <div class="px-8 py-16">
+    <div data-animate class="max-w-2xl mx-auto flex flex-col md:flex-row gap-12 text-left">
+
+      <div class="md:w-64 flex-shrink-0 flex flex-col gap-6 text-left">
+        <div class="flex flex-col gap-2">
+          <p class="text-white/40 text-xs uppercase tracking-widest font-bold">Prefer email?</p>
+          <p class="text-white/50 text-sm leading-6 tracking-tight">You can reach me directly at</p>
+          <a href="mailto:russ@tracksense.fm" class="text-white text-sm font-semibold hover:text-white/70 transition-colors">
+            russ@tracksense.fm
+          </a>
+        </div>
+        <div class="border-t border-white/10 pt-5 flex flex-col gap-2">
+          <p class="text-white/40 text-xs uppercase tracking-widest font-bold">Response time</p>
+          <p class="text-white/50 text-sm leading-6 tracking-tight">I try to reply within a day or two. It's just me, so bear with me.</p>
+        </div>
+      </div>
+
+      <form
+        class="flex-1 bg-white/[0.04] border border-white/10 rounded-2xl px-6 py-7 flex flex-col gap-5 text-left"
+      >
+        <div class="flex flex-col gap-1.5">
+          <label class="text-white/40 text-xs uppercase tracking-widest font-bold">Name</label>
+          <input
+            type="text"
+            name="name"
+            placeholder="Your name"
+            class="w-full bg-white/[0.04] border border-white/10 rounded-lg px-4 py-3 text-white text-sm placeholder:text-white/25 focus:outline-none focus:border-white/25 focus:bg-white/[0.07] transition-all"
+          />
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label class="text-white/40 text-xs uppercase tracking-widest font-bold">Email</label>
+          <input
+            type="email"
+            name="email"
+            placeholder="your@email.com"
+            class="w-full bg-white/[0.04] border border-white/10 rounded-lg px-4 py-3 text-white text-sm placeholder:text-white/25 focus:outline-none focus:border-white/25 focus:bg-white/[0.07] transition-all"
+          />
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label class="text-white/40 text-xs uppercase tracking-widest font-bold">Message</label>
+          <textarea
+            name="message"
+            placeholder="What's on your mind?"
+            rows={5}
+            class="w-full bg-white/[0.04] border border-white/10 rounded-lg px-4 py-3 text-white text-sm placeholder:text-white/25 focus:outline-none focus:border-white/25 focus:bg-white/[0.07] transition-all resize-none"
+          ></textarea>
+        </div>
+        <div class="flex mt-4">
+          <button
+            type="submit"
+            class="bg-white text-[#151420] font-bold text-sm px-6 py-3 rounded-full hover:bg-white/90 transition-colors cursor-pointer"
+          >
+            Send feedback
+          </button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+</Base>

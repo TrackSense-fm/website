@@ -207,7 +207,7 @@ function FeatureSection({ section }: { section: Section }) {
   )
 }
 
-const STICKY_OFFSET = 112 // navbar (~68px) + tab bar (~44px)
+const STICKY_OFFSET = 128 // navbar (~84px) + tab bar (~44px)
 
 function Features() {
   const hero = useInView()
@@ -253,17 +253,17 @@ function Features() {
       </div>
 
       {/* Sticky tab bar */}
-      <div className="sticky top-[68px] z-40 bg-[#151420]/90 backdrop-blur-md border-b border-white/10">
-        <div className="max-w-[920px] mx-auto px-8 pt-4 pb-3 overflow-x-auto">
-          <div className="flex gap-2 min-w-max mx-auto w-fit">
+      <div className="sticky top-[84px] z-40 bg-[#151420]/90 backdrop-blur-xl border-b border-[#31326F]/40">
+        <div className="max-w-[920px] mx-auto px-8 overflow-x-auto">
+          <div className="flex gap-6 min-w-max">
             {sections.map(s => (
               <button
                 key={s.tag}
                 onClick={() => scrollToSection(s.tag)}
-                className={`px-4 py-1.5 text-sm font-semibold whitespace-nowrap rounded-full transition-colors duration-200 cursor-pointer ${
+                className={`py-4 text-sm font-semibold whitespace-nowrap transition-colors duration-200 cursor-pointer border-b-2 -mb-px ${
                   activeSection === s.tag
-                    ? 'bg-white/15 text-white'
-                    : 'text-white/40 hover:text-white/70'
+                    ? 'text-white border-white'
+                    : 'text-white/40 hover:text-white/70 border-transparent'
                 }`}
               >
                 {s.tag}

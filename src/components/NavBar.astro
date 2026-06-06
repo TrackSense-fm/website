@@ -1,8 +1,12 @@
 ---
 import HeaderLogo from './HeaderLogo.astro'
+
+const pathname = Astro.url.pathname
+const isFeatures = pathname === '/features'
+const isSupport = pathname === '/support'
 ---
-<header class="fixed top-0 left-0 right-0 z-50 bg-[#151420]/90 backdrop-blur-md border-b border-white/10">
-  <div class="safe-area mx-auto flex items-center justify-between px-8 py-4">
+<header class="fixed top-0 left-0 right-0 z-50 bg-[#151420]/90 backdrop-blur-xl border-b border-[#31326F]/40">
+  <div class="safe-area mx-auto flex items-center justify-between px-8 py-5">
     <div class="flex gap-3 items-center text-white">
       <button
         id="menu-toggle"
@@ -18,8 +22,14 @@ import HeaderLogo from './HeaderLogo.astro'
     </div>
 
     <div class="flex gap-6 items-center text-sm font-medium tracking-tight">
-      <a href="/features" class="hidden md:block text-white/60 hover:text-white transition-colors">Features</a>
-      <a href="/support" class="hidden md:block text-white/60 hover:text-white transition-colors">Support</a>
+      <a
+        href="/features"
+        class={`hidden md:block transition-colors pb-px ${isFeatures ? 'text-white border-b border-white' : 'text-white/60 hover:text-white'}`}
+      >Features</a>
+      <a
+        href="/support"
+        class={`hidden md:block transition-colors pb-0.5 ${isSupport ? 'text-white border-b border-white' : 'text-white/60 hover:text-white'}`}
+      >Support</a>
       <a href="https://web.tracksense.fm" target="_blank" class="hidden md:block text-white/60 hover:text-white transition-colors">Web App</a>
       <a
         id="download-btn"
@@ -27,7 +37,7 @@ import HeaderLogo from './HeaderLogo.astro'
         target="_blank"
         class="transition-opacity duration-300"
       >
-        <button class="bg-white text-[#151420] px-6 py-2 rounded-full font-bold cursor-pointer">Download</button>
+        <button class="bg-[#31326F] hover:bg-[#3d3f8a] text-white px-6 py-2 rounded-full font-bold cursor-pointer transition-all duration-200" style="box-shadow: 0 0 0 0 rgba(99,102,241,0); transition: background 0.2s, box-shadow 0.2s;" onmouseenter="this.style.boxShadow='0 0 16px 2px rgba(99,102,241,0.35)'" onmouseleave="this.style.boxShadow='0 0 0 0 rgba(99,102,241,0)'">Download</button>
       </a>
     </div>
   </div>
@@ -41,13 +51,13 @@ import HeaderLogo from './HeaderLogo.astro'
     <a
       href="/features"
       id="mobile-features"
-      class="text-3xl font-bold text-white/80 hover:text-white transition-all duration-300 opacity-0 translate-y-4"
-    >Features</a>
+      class={`text-3xl font-bold transition-all duration-300 opacity-0 translate-y-4 ${isFeatures ? 'text-white' : 'text-white/80 hover:text-white'}`}
+    >Features{isFeatures && <span class="inline-block ml-2 w-1.5 h-1.5 rounded-full bg-[#6366f1] align-middle"></span>}</a>
     <a
       href="/support"
       id="mobile-support"
-      class="text-3xl font-bold text-white/80 hover:text-white transition-all duration-300 delay-75 opacity-0 translate-y-4"
-    >Support</a>
+      class={`text-3xl font-bold transition-all duration-300 delay-75 opacity-0 translate-y-4 ${isSupport ? 'text-white' : 'text-white/80 hover:text-white'}`}
+    >Support{isSupport && <span class="inline-block ml-2 w-1.5 h-1.5 rounded-full bg-[#6366f1] align-middle"></span>}</a>
     <a
       href="https://web.tracksense.fm"
       id="mobile-webapp"
@@ -56,7 +66,7 @@ import HeaderLogo from './HeaderLogo.astro'
     >Web App</a>
   </nav>
   <a href="https://apps.apple.com/us/app/tracksense-fm/id6761087583" target="_blank">
-    <button class="w-full bg-white text-[#151420] py-4 rounded-2xl text-lg font-bold cursor-pointer">
+    <button class="w-full bg-[#31326F] hover:bg-[#3d3f8a] text-white py-4 rounded-2xl text-lg font-bold cursor-pointer transition-colors duration-200">
       Download on the App Store
     </button>
   </a>

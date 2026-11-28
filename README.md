@@ -1,25 +1,32 @@
 # TrackSense Website
 
-Marketing and support website for [TrackSense](https://tracksense.fm) — an iOS app that quantifies your Apple Music listening with play counts, top tracks, listening history, and milestones.
+Marketing and support website for [TrackSense](https://tracksense.fm), an iOS app that turns Apple Music into a full listening experience: a redesigned player, real listening stats, and shared sessions.
 
 **Live site:** https://tracksense.fm
 
 ## Tech stack
 
-- **React 19** + **TypeScript**
-- **Vite** — dev server and bundler
-- **Tailwind CSS v4**
-- **React Router v7** — client-side routing
-- **Firebase Hosting** — deployment target
+- **Astro 5** with static output (`output: 'static'`)
+- **React 19** islands for the interactive sections
+- **TypeScript** (strict, with `noUnusedLocals` and `noUnusedParameters`)
+- **Tailwind CSS v4** via the Vite plugin
+- **Firebase Hosting** as the deployment target
+
+There is no backend. All content is hardcoded in the pages.
 
 ## Pages
 
-| Route | Description |
-|---|---|
-| `/` | Landing page (hero, feature carousel, FAQ, CTA) |
-| `/privacy` | Privacy policy |
-| `/support` | Support contact page |
-| `/changelog` | App version history |
+Routing is file-based. Each file in `src/pages/` is a route.
+
+| Route | File | Description |
+|---|---|---|
+| `/` | `index.astro` | Landing page (hero, pillars, features, FAQ, CTA) |
+| `/features` | `features.astro` | Feature overview |
+| `/stats` | `stats.astro` | Listening stats deep dive |
+| `/changelog` | `changelog.astro` | App release history |
+| `/privacy` | `privacy.astro` | Privacy policy |
+| `/support` | `support.astro` | Support and common questions |
+| `/feedback` | `feedback.astro` | Feedback form |
 
 ## Getting started
 
@@ -28,38 +35,49 @@ npm install
 npm run dev
 ```
 
-The dev server runs at `http://localhost:5173`.
+The dev server runs at `http://localhost:4321`.
 
 ## Scripts
 
 | Command | What it does |
 |---|---|
-| `npm run dev` | Start local dev server with HMR |
-| `npm run build` | Type-check, bundle, and deploy to Firebase Hosting |
+| `npm run dev` | Start the Astro dev server |
+| `npm run build` | Build static HTML to `dist/` (does not deploy) |
+| `npm run deploy` | Build, then deploy to Firebase Hosting |
 | `npm run preview` | Preview the production build locally |
 | `npm run lint` | Run ESLint |
-
-> **Note:** `npm run build` runs `firebase deploy` automatically. Make sure you're authenticated (`firebase login`) before building for production.
 
 ## Project structure
 
 ```
 src/
-  views/          # Page-level components (Home, Privacy, Support, Changelog)
+  pages/          # One file per route
+  layouts/
+    Base.astro    # Shared <head>: title, description, Open Graph, canonical URL, JSON-LD
   components/
-    landing/      # Sections used on the home page (Hero, Carousel, Features, FAQ, CTA)
-    NavBar.tsx
-    Footer.tsx
-    SEO.tsx
+    landing/      # Home page sections (Hero, Pillars, Features, FAQ, CTA, Carousel)
+    NavBar.astro
+    Footer.astro
     ...
-  hooks/          # Custom React hooks
-public/           # Static assets (favicon, og-image, sitemap, robots.txt)
+  views/
+    Features.tsx  # Interactive features section (React island)
+  hooks/
+    useInView.ts  # IntersectionObserver wrapper for scroll-triggered animations
+  assets/         # Logos, App Store badge, screenshots
+  index.css       # Tailwind entry, brand utility classes, keyframe animations
+public/           # Static files served as-is (favicons, og-image, sitemap, robots.txt)
 ```
+
+### Conventions
+
+- Prefer `.astro` components, which ship no JavaScript. Use `.tsx` only when a section needs client-side interactivity, and hydrate it with a `client:` directive.
+- The primary brand color is `#31326F`, exposed as `.ts-purple` and `.ts-bg-purple`.
+- Content is capped at `920px` wide with `.safe-area` or `max-w-[920px]`.
 
 ## Deployment
 
-The site is hosted on Firebase Hosting. Deployments happen automatically as part of `npm run build`. To deploy manually:
+The site is hosted on Firebase Hosting, serving `dist/`. Make sure you're signed in (`firebase login`), then:
 
 ```bash
-firebase deploy --only hosting
+npm run deploy
 ```
